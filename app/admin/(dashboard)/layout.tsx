@@ -63,6 +63,8 @@ export default function AdminLayout({
           display: flex;
           flex-direction: column;
           position: fixed;
+          top: 0;
+          right: 0;
           height: 100vh;
           overflow-y: auto;
         }
@@ -112,7 +114,7 @@ export default function AdminLayout({
 
         .admin-main {
           flex: 1;
-          margin-left: 260px;
+          margin-right: 260px;
           display: flex;
           flex-direction: column;
         }
