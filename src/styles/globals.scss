@@ -1,0 +1,10 @@
+// Import Font directly in SCSS
+@import url("https://db.onlinewebfonts.com/c/055514b82245a8345db0e2f933217a7f?family=Somar+Rounded");
+
+// Import Bootstrap compiled CSS instead of SCSS to avoid compilation issues
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './scss/master.scss';
+@import './scss/Experts.scss';
+@import './scss/library.scss';
+@import './scss/about.scss';
+@import './scss/contact.scss';

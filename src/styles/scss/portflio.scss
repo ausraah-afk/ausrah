@@ -1,0 +1,247 @@
+/* Start Global */
+:root {
+    --main-color: #008695;
+    --main-transition: 0.3s;
+}
+
+body {
+    font-family: 'Somar Rounded', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+::selection {
+    background-color: var(--main-color);
+    color: white;
+}
+
+.main-head {
+    h1 {
+        color: var(--main-color);
+    }
+}
+
+button {
+    width: 208px;
+    height: 56px;
+    margin-left: 15px;
+
+    &.btn-hero-one {
+        border: 2px solid var(--main-color);
+        background-color: var(--main-color);
+        color: white;
+        transition: var(--main-transition);
+
+        &:hover {
+            background-color: transparent;
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+        }
+    }
+
+    &.btn-hero-two {
+        border: 2px solid var(--main-color);
+        color: var(--main-color);
+        transition: var(--main-transition);
+
+        &:hover {
+            background-color: var(--main-color);
+            color: white;
+        }
+    }
+}
+
+.image-loaded {
+    animation: fadeIn 1s ease-in-out forwards;
+    background-color: var(--main-color);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* End Global*/
+/* Start Navbar*/
+.navbar {
+    background-color: var(--main-color) !important;
+    height: auto;
+
+    img {
+        width: 241px;
+        height: 103px;
+    }
+
+    a {
+        color: white !important;
+        margin-right: 15px;
+    }
+
+    /* Make the Bootstrap navbar-toggler white */
+    .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.9) !important;
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+    }
+
+    .join-us {
+        width: 177px;
+        height: 45px;
+        border: 2px solid white;
+        border-radius: 5px;
+        color: white;
+        transition: var(--main-transition);
+
+        &:hover {
+            color: var(--main-color);
+            background-color: white;
+        }
+    }
+}
+
+/* End Navbar*/
+
+/* Start Active Profile */
+.active-profile {
+    .profile-data {
+        .parent-content {
+            justify-content: space-between;
+            bottom: 50px;
+
+            h2 {
+                color: var(--main-color);
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .btn{
+                a{
+                    color: white;
+                    transition: var(--main-transition);
+                }
+
+                &:hover a{
+                    color: var(--main-color);
+                }
+            }
+        }
+
+        .img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            padding: 15px;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+
+            img {
+                border-radius: 50%;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                position: relative;
+                z-index: 2;
+            }
+
+            .image-loaded {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: var(--main-color);
+                animation: fadeIn 1s ease-in-out forwards;
+                z-index: 1;
+            }
+        }
+    }
+
+    .about-expert {
+        .img-about {
+            width: 850px;
+            height: 444px;
+            border-radius: 20px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        h3{
+            color: var(--main-color);
+        }
+
+        p{
+            line-height: 1.8;
+            color: #777;
+            margin-bottom: 50px;
+        }
+
+
+    }
+}
+
+/* End Active Profile */
+/* Start Footer Section*/
+.footer {
+    background-color: var(--main-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+
+    ul {
+        list-style: none;
+
+        li {
+            margin-bottom: 15px;
+
+            a {
+                color: white !important;
+                text-decoration: none !important;
+            }
+
+            .uls {
+                flex-wrap: wrap;
+            }
+        }
+    }
+
+    .img img {
+        width: 550px !important;
+        height: auto;
+    }
+}
+
+/* End Footer Section*/
+@media (max-width: 575.98px) {
+
+    /* Hide the profile cover image on very small screens to avoid layout issues */
+    img[src*="Porfile Coach Cover"] {
+        display: none !important;
+    }
+
+    /* Ensure the button stays vertically centered next to the image */
+    .active-profile .profile-data .parent-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .active-profile .profile-data .parent-content .btn {
+        margin-top: 0 !important;
+    }
+}

@@ -1,0 +1,290 @@
+/* Contact Page Styles */
+
+.contact-header-section {
+    background-color: var(--main-color);
+    border-bottom-right-radius: 150px;
+    border-bottom-left-radius: 150px;
+    padding-bottom: 0rem;
+
+    .content-header,
+    &>.container {
+        h2 {
+            font-size: clamp(1.5rem, 5vw, 3.5rem);
+        }
+
+        p {
+            font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        }
+
+        .img {
+            position: relative;
+            height: 285px;
+            width: 309px;
+            overflow: hidden;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: var(--main-color);
+                opacity: 0.7;
+                z-index: 1;
+            }
+
+            img {
+                position: relative;
+                z-index: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+/* Contact Content */
+.contact-content {
+    background-color: #f8f9fa;
+    min-height: 60vh;
+}
+
+/* Contact Form */
+.contact-form-container {
+    border: 1px solid rgba(0, 134, 149, 0.1);
+
+    h3 {
+        color: var(--main-color);
+    }
+}
+
+.contact-form {
+    .form-label {
+        font-weight: 600;
+        color: var(--main-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+
+        &:focus {
+            border-color: var(--main-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 134, 149, 0.15);
+        }
+
+        &.is-invalid {
+            border-color: #dc3545;
+
+            &:focus {
+                box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+            }
+        }
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .invalid-feedback {
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+}
+
+/* Contact Info Cards */
+.info-card {
+    border: 1px solid rgba(0, 134, 149, 0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 134, 149, 0.15) !important;
+    }
+
+    i {
+        display: block;
+    }
+
+    h5 {
+        color: var(--main-color);
+        font-weight: 600;
+    }
+
+    a {
+        color: #6c757d;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: var(--main-color);
+        }
+    }
+}
+
+/* Working Hours */
+.working-hours {
+    font-size: 0.95rem;
+
+    .d-flex {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        span:first-child {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        span:last-child {
+            font-weight: 500;
+        }
+    }
+
+    .text-danger {
+        font-weight: 600;
+    }
+}
+
+/* Social Links */
+.social-links {
+    .social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+            z-index: 0;
+        }
+
+        svg {
+            position: relative;
+            z-index: 1;
+            color: white;
+            transition: transform 0.3s ease;
+            width: 32px;
+            height: 32px;
+        }
+
+        &:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        &:hover svg {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        // Facebook styling
+        &:has([viewBox="0 0 24 24"]:first-child) {
+            background: linear-gradient(135deg, #1877f2 0%, #0d5dbf 100%);
+
+            &::before {
+                background: linear-gradient(135deg, #0d5dbf 0%, #1877f2 100%);
+                transform: translateY(100%);
+            }
+
+            &:hover::before {
+                transform: translateY(0);
+            }
+        }
+
+        // Instagram styling (second icon)
+        &:nth-child(2) {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+
+            &::before {
+                background: linear-gradient(135deg, #bc1888 0%, #cc2366 25%, #dc2743 50%, #e6683c 75%, #f09433 100%);
+                transform: translateY(100%);
+            }
+
+            &:hover::before {
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+
+/* Map Container */
+.map-container {
+    background-color: #fff;
+
+    iframe {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* WhatsApp Button */
+.btn-success {
+    background-color: #25D366 !important;
+    border-color: #25D366 !important;
+
+    &:hover {
+        background-color: #20BA5A !important;
+        border-color: #20BA5A !important;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .contact-header-section {
+        .img {
+            width: 250px;
+            height: 230px;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .contact-header-section {
+        .container {
+            flex-direction: column-reverse;
+            text-align: center;
+        }
+
+        .img {
+            margin-bottom: 2rem;
+        }
+    }
+
+    .contact-form-container {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .info-card {
+        padding: 1.5rem !important;
+    }
+
+    .working-hours {
+        font-size: 0.85rem;
+    }
+}
