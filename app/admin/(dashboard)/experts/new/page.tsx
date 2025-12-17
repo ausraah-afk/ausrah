@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { supabase } from '@/src/lib/supabase';
 import { useRouter } from 'next/navigation';
+import ImageUpload from '@/src/components/admin/ImageUpload';
 
 export default function NewExpertPage() {
     const router = useRouter();
@@ -31,6 +32,13 @@ export default function NewExpertPage() {
         setFormData(prev => ({
             ...prev,
             [name]: type === 'checkbox' ? checked : value
+        }));
+    };
+
+    const handleImageChange = (field: string) => (url: string) => {
+        setFormData(prev => ({
+            ...prev,
+            [field]: url
         }));
     };
 
@@ -208,26 +216,20 @@ export default function NewExpertPage() {
                             </div>
                             <div className="card-body">
                                 <div className="mb-3">
-                                    <label className="form-label">رابط الصورة الشخصية</label>
-                                    <input
-                                        type="url"
-                                        className="form-control"
-                                        name="image_url"
+                                    <ImageUpload
                                         value={formData.image_url}
-                                        onChange={handleChange}
-                                        placeholder="https://..."
+                                        onChange={handleImageChange('image_url')}
+                                        label="الصورة الشخصية"
+                                        bucket="expert-images"
                                     />
                                 </div>
 
                                 <div className="mb-3">
-                                    <label className="form-label">رابط صورة الغلاف</label>
-                                    <input
-                                        type="url"
-                                        className="form-control"
-                                        name="cover_image_url"
+                                    <ImageUpload
                                         value={formData.cover_image_url}
-                                        onChange={handleChange}
-                                        placeholder="https://..."
+                                        onChange={handleImageChange('cover_image_url')}
+                                        label="صورة الغلاف"
+                                        bucket="expert-images"
                                     />
                                 </div>
                             </div>

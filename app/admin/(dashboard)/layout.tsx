@@ -64,9 +64,10 @@ export default function AdminLayout({
           flex-direction: column;
           position: fixed;
           top: 0;
-          right: 0;
+          left: 0;
           height: 100vh;
           overflow-y: auto;
+          z-index: 1000;
         }
 
         .sidebar-header {
@@ -113,15 +114,16 @@ export default function AdminLayout({
         }
 
         .admin-main {
-          flex: 1;
-          margin-right: 260px;
+          margin-left: 260px;
+          width: calc(100% - 260px);
           display: flex;
           flex-direction: column;
+          min-height: 100vh;
         }
 
         .admin-header {
           background: white;
-          padding: 1.5rem 2rem;
+          padding: 1rem 1rem;
           border-bottom: 1px solid #dee2e6;
           box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
