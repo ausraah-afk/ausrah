@@ -2,7 +2,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Accordion } from "react-bootstrap";
 import 'bootstrap/dist/css/bootstrap.min.css'; // Ensure bootstrap CSS is loaded if not already by globals.scss for React-Bootstrap components? 
 // Actually globals.scss handles it, but Accordion from react-bootstrap might need it. 
@@ -179,7 +178,7 @@ export default function Home() {
             <Accordion.Item eventKey="0">
               <Accordion.Header>كيف يمكنني حجز جلسة مع خبير؟</Accordion.Header>
               <Accordion.Body>
-                <p>يمكنك تصفح قائمة الخبراء، اختيار الخبير المناسب لك، ثم الضغط على زر "احجز الآن" لتحديد الموعد والدفع.</p>
+                <p>يمكنك تصفح قائمة الخبراء، اختيار الخبير المناسب لك، ثم الضغط على زر &quot;احجز الآن&quot; لتحديد الموعد والدفع.</p>
               </Accordion.Body>
             </Accordion.Item>
             <Accordion.Item eventKey="1">
@@ -215,7 +214,7 @@ export default function Home() {
             <Accordion.Item eventKey="6">
               <Accordion.Header>كيف يمكنني التواصل مع دعم العملاء؟</Accordion.Header>
               <Accordion.Body>
-                <p>يمكنك التواصل مع فريق دعم العملاء لدينا عبر [اذكر طرق التواصل: مثل البريد الإلكتروني، رقم الهاتف، أو الدردشة المباشرة] المتاحة في صفحة "اتصل بنا". نحن هنا لمساعدتك في أي وقت.</p>
+                <p>يمكنك التواصل مع فريق دعم العملاء لدينا عبر [اذكر طرق التواصل: مثل البريد الإلكتروني، رقم الهاتف، أو الدردشة المباشرة] المتاحة في صفحة &quot;اتصل بنا&quot;. نحن هنا لمساعدتك في أي وقت.</p>
               </Accordion.Body>
             </Accordion.Item>
           </Accordion>

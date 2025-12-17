@@ -180,10 +180,10 @@ export default function About() {
                                         كيف يمكنني حجز جلسة مع خبير؟
                                     </button>
                                 </h2>
-                                <div id="collapseOne1" class="accordion-collapse collapse show"
+                                <div id="collapseOne1" className="accordion-collapse collapse show"
                                     data-bs-parent="#accordionExample">
                                     <div className="accordion-body">
-                                        <p>يمكنك تصفح قائمة الخبراء، اختيار الخبير المناسب لك، ثم الضغط على زر "احجز الآن"
+                                        <p>يمكنك تصفح قائمة الخبراء، اختيار الخبير المناسب لك، ثم الضغط على زر &quot;احجز الآن&quot;
                                             لتحديد الموعد والدفع.</p>
                                     </div>
                                 </div>
@@ -281,7 +281,7 @@ export default function About() {
                                 <div id="collapseSeven1" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                     <div className="accordion-body">
                                         <p>يمكنك التواصل مع فريق دعم العملاء لدينا عبر [اذكر طرق التواصل: مثل البريد الإلكتروني،
-                                            رقم الهاتف، أو الدردشة المباشرة] المتاحة في صفحة "اتصل بنا". نحن هنا لمساعدتك في أي
+                                            رقم الهاتف، أو الدردشة المباشرة] المتاحة في صفحة &quot;اتصل بنا&quot;. نحن هنا لمساعدتك في أي
                                             وقت.</p>
                                     </div>
                                 </div>

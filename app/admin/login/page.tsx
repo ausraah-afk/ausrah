@@ -1,16 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/src/lib/supabase';
+import { useAuth } from '@/src/contexts/AuthContext';
 
 export default function AdminLoginPage() {
+    const { user } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
+
+    useEffect(() => {
+        if (user) {
+            router.push('/admin');
+        }
+    }, [user, router]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -106,10 +115,10 @@ export default function AdminLoginPage() {
 
                                 {/* Back to site */}
                                 <div className="text-center mt-4">
-                                    <a href="/" className="text-decoration-none text-muted small">
+                                    <Link href="/" className="text-decoration-none text-muted small">
                                         <i className="fas fa-arrow-right me-1"></i>
                                         العودة للموقع
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

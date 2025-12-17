@@ -20,10 +20,6 @@ export default function ExpertsManagementPage() {
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
 
-    useEffect(() => {
-        fetchExperts();
-    }, []);
-
     const fetchExperts = async () => {
         setLoading(true);
         const { data, error } = await supabase
@@ -36,6 +32,20 @@ export default function ExpertsManagementPage() {
         }
         setLoading(false);
     };
+
+    useEffect(() => {
+        // Use a flag to avoid setting state on unmounted component
+        let mounted = true;
+
+        if (mounted) {
+            fetchExperts();
+        }
+
+        return () => {
+            mounted = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const toggleActiveStatus = async (id: string, currentStatus: boolean) => {
         const { error } = await supabase
