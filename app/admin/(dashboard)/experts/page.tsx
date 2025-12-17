@@ -215,8 +215,8 @@ export default function ExpertsManagementPage() {
                                                     <button
                                                         onClick={() => toggleActiveStatus(expert.id, expert.is_active)}
                                                         className={`btn ${expert.is_active
-                                                                ? 'btn-outline-warning'
-                                                                : 'btn-outline-success'
+                                                            ? 'btn-outline-warning'
+                                                            : 'btn-outline-success'
                                                             }`}
                                                         title={expert.is_active ? 'إلغاء التفعيل' : 'تفعيل'}
                                                     >
@@ -265,6 +265,16 @@ export default function ExpertsManagementPage() {
           align-items: center;
           justify-content: center;
           color: #999;
+        }
+
+        :global(.table td) {
+          vertical-align: middle;
+          padding: 0.75rem;
+        }
+
+        :global(.btn-group-sm .btn) {
+          padding: 0.25rem 0.5rem;
+          font-size: 0.875rem;
         }
       `}</style>
         </div>
