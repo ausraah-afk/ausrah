@@ -139,17 +139,29 @@ export default function AdminDashboard() {
         }
 
         .quick-action-card {
-          border: 2px solid;
+          border: 2px dashed;
           border-radius: 12px;
-          padding: 1.5rem 1rem;
+          padding: 1.2rem 0.8rem;
           text-align: center;
           transition: all 0.3s ease;
-          background: white;
+          background: #f8f9fa;
+          cursor: pointer;
         }
 
         .quick-action-card:hover {
+          background: white;
+          border-style: solid;
           transform: translateY(-3px);
           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quick-action-card i {
+          font-size: 1.5rem;
+        }
+
+        .quick-action-card p {
+          font-weight: 500;
+          color: #333;
         }
       `}</style>
         </div>
