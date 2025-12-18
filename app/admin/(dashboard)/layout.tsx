@@ -143,34 +143,46 @@ export default function AdminLayout({
 
                     <nav className="sidebar-nav">
                         <Link href="/admin" className="nav-link">
-                            <i className="fas fa-home me-2"></i>
+                            <i className="fas fa-home ms-2"></i>
                             الرئيسية
                         </Link>
 
                         <div className="nav-section">
                             <h6 className="nav-section-title">المحتوى</h6>
                             <Link href="/admin/experts" className="nav-link">
-                                <i className="fas fa-user-tie me-2"></i>
+                                <i className="fas fa-user-tie ms-2"></i>
                                 الخبراء
                             </Link>
                             <Link href="/admin/library" className="nav-link">
-                                <i className="fas fa-book me-2"></i>
+                                <i className="fas fa-book ms-2"></i>
                                 المكتبة
                             </Link>
+                            <Link href="/admin/content" className="nav-link">
+                                <i className="fas fa-file-alt ms-2"></i>
+                                محتوى الصفحات
+                            </Link>
                             <Link href="/admin/announcements" className="nav-link">
-                                <i className="fas fa-bullhorn me-2"></i>
+                                <i className="fas fa-bullhorn ms-2"></i>
                                 الإعلانات
+                            </Link>
+                        </div>
+
+                        <div className="nav-section">
+                            <h6 className="nav-section-title">إدارة المحتوى</h6>
+                            <Link href="/admin/content" className="nav-link">
+                                <i className="fas fa-pencil-alt ms-2"></i>
+                                إدارة المحتوى
                             </Link>
                         </div>
 
                         <div className="nav-section">
                             <h6 className="nav-section-title">النماذج</h6>
                             <Link href="/admin/forms" className="nav-link">
-                                <i className="fas fa-wpforms me-2"></i>
+                                <i className="fas fa-wpforms ms-2"></i>
                                 النماذج
                             </Link>
                             <Link href="/admin/bookings" className="nav-link">
-                                <i className="fas fa-calendar-check me-2"></i>
+                                <i className="fas fa-calendar-check ms-2"></i>
                                 الحجوزات
                             </Link>
                         </div>
@@ -178,7 +190,7 @@ export default function AdminLayout({
                         <div className="nav-section">
                             <h6 className="nav-section-title">التحليلات</h6>
                             <Link href="/admin/analytics" className="nav-link">
-                                <i className="fas fa-chart-line me-2"></i>
+                                <i className="fas fa-chart-line ms-2"></i>
                                 الإحصائيات
                             </Link>
                         </div>
@@ -186,7 +198,7 @@ export default function AdminLayout({
                         <div className="nav-section">
                             <h6 className="nav-section-title">الإعدادات</h6>
                             <Link href="/admin/settings" className="nav-link">
-                                <i className="fas fa-cog me-2"></i>
+                                <i className="fas fa-cog ms-2"></i>
                                 الإعدادات
                             </Link>
                         </div>

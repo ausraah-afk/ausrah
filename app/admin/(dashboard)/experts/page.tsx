@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/src/lib/supabase';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -20,7 +20,7 @@ export default function ExpertsManagementPage() {
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
 
-    const fetchExperts = async () => {
+    const fetchExperts = useCallback(async () => {
         setLoading(true);
         const { data, error } = await supabase
             .from('experts')
@@ -31,7 +31,7 @@ export default function ExpertsManagementPage() {
             setExperts(data);
         }
         setLoading(false);
-    };
+    }, []);
 
     useEffect(() => {
         // Use a flag to avoid setting state on unmounted component
@@ -44,8 +44,7 @@ export default function ExpertsManagementPage() {
         return () => {
             mounted = false;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [fetchExperts]);
 
     const toggleActiveStatus = async (id: string, currentStatus: boolean) => {
         const { error } = await supabase

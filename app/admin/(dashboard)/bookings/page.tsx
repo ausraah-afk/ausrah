@@ -5,8 +5,12 @@ import Link from 'next/link';
 import { supabase } from '@/src/lib/supabase';
 import { Booking, BookingStatus } from '@/src/types/database';
 
+interface BookingWithExpert extends Booking {
+    expert: { name: string } | null;
+}
+
 export default function BookingsPage() {
-    const [bookings, setBookings] = useState<Booking[]>([]);
+    const [bookings, setBookings] = useState<BookingWithExpert[]>([]);
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState<{ status?: BookingStatus }>({});
 
@@ -84,7 +88,7 @@ export default function BookingsPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {bookings.map((booking: any) => (
+                                    {bookings.map((booking) => (
                                         <tr key={booking.id}>
                                             <td>
                                                 <div className="fw-medium">{booking.client_name}</div>

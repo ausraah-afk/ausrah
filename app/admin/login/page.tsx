@@ -21,22 +21,33 @@ export default function AdminLoginPage() {
         }
     }, [user, router]);
 
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
         setLoading(true);
 
-        const { error } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        });
+        try {
+            console.log('Attempting login...');
+            const { error } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            });
 
-        if (error) {
-            setError('خطأ في البريد الإلكتروني أو كلمة المرور');
+            if (error) {
+                console.error('Login error:', error);
+                setError(error.message || 'خطأ في البريد الإلكتروني أو كلمة المرور');
+                setLoading(false);
+            } else {
+                console.log('Login successful, redirecting...');
+                router.refresh(); // Refresh to update server components/middleware awareness
+                router.push('/admin');
+                /* keep loading true to prevent multiple clicks during nav */
+            }
+        } catch (err) {
+            console.error('Unexpected error:', err);
+            setError('حدث خطأ غير متوقع');
             setLoading(false);
-        } else {
-            router.push('/admin');
-            router.refresh();
         }
     };
 

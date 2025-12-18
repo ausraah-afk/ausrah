@@ -69,7 +69,7 @@ export default function About() {
                 <section className="info py-5">
                     <div className="container">
                         <div className="main-head">
-                            <div class="main-text text-center mb-4 mt-3">
+                            <div className="main-text text-center mb-4 mt-3">
                                 <h1 className="mb-2"> الرؤية </h1>
                                 <Image src="/images/Vector 1.png" alt="فاصل زخرفي" width={200} height={20} className="mt-2" style={{ width: 'auto', height: 'auto' }} />
                             </div>

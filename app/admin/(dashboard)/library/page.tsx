@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import NextImage from 'next/image';
 import { supabase } from '@/src/lib/supabase';
 import { LibraryItem, ContentType, ContentStatus } from '@/src/types/database';
 
@@ -14,11 +15,7 @@ export default function LibraryPage() {
         search?: string;
     }>({});
 
-    useEffect(() => {
-        fetchLibraryItems();
-    }, [filter]);
-
-    const fetchLibraryItems = async () => {
+    const fetchLibraryItems = useCallback(async () => {
         setLoading(true);
         try {
             let query = supabase
@@ -46,7 +43,11 @@ export default function LibraryPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [filter]);
+
+    useEffect(() => {
+        fetchLibraryItems();
+    }, [fetchLibraryItems]);
 
     const deleteItem = async (id: string) => {
         if (!confirm('هل أنت متأكد من حذف هذا العنصر؟')) return;
@@ -212,12 +213,15 @@ export default function LibraryPage() {
                                         <tr key={item.id}>
                                             <td>
                                                 {item.thumbnail_url ? (
-                                                    <img
-                                                        src={item.thumbnail_url}
-                                                        alt={item.title}
-                                                        className="rounded"
-                                                        style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-                                                    />
+                                                    <div style={{ position: 'relative', width: '50px', height: '50px' }}>
+                                                        <NextImage
+                                                            src={item.thumbnail_url}
+                                                            alt={item.title}
+                                                            fill
+                                                            className="rounded"
+                                                            style={{ objectFit: 'cover' }}
+                                                        />
+                                                    </div>
                                                 ) : (
                                                     <div
                                                         className="bg-light rounded d-flex align-items-center justify-content-center"

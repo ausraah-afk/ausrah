@@ -1,8 +1,11 @@
+import { createBrowserClient } from '@supabase/ssr';
 
-import { createClient } from '@supabase/supabase-js';
+// Use environment variables for security
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
-// Keys from config.js
-const SUPABASE_URL = 'https://qzvbscqakqroqbkpmgad.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6dmJzY3Fha3Fyb3Fia3BtZ2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzNzY2MzEsImV4cCI6MjA4MDk1MjYzMX0.ZwhEP9pbi4_iQEZAI9nKJhTBfVi2zG8-tDD2oEjC63I';
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error('Missing Supabase environment variables. Check .env.local file.');
+}
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY);

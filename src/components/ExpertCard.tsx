@@ -33,15 +33,14 @@ export default function ExpertCard({ id, name, title, image, experience }: Exper
                 <span dir="ltr">{experience}</span>
             </div>
 
-            <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
+            <Link
+                href={`/forms/expert-booking?expert_name=${encodeURIComponent(name)}`}
                 className="btn btn-primary book-session mb-2 text-decoration-none d-flex align-items-center justify-content-center"
                 style={{ border: 'none' }}
             >
+                <i className="fas fa-calendar-check me-2"></i>
                 احجز جلسة
-            </a>
+            </Link>
 
             <Link href={`/experts/${id}`} className="btn btn-hero-one text-decoration-none d-flex align-items-center justify-content-center">
                 عرض الملف الشخصي

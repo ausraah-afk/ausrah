@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/src/lib/supabase';
 import { PageSection } from '@/src/types/database';
 
@@ -10,11 +10,8 @@ export default function ContentPage() {
     const [activePage, setActivePage] = useState('home');
     const [editingSection, setEditingSection] = useState<PageSection | null>(null);
 
-    useEffect(() => {
-        fetchSections();
-    }, [activePage]);
 
-    const fetchSections = async () => {
+    const fetchSections = useCallback(async () => {
         setLoading(true);
         try {
             const { data, error } = await supabase
@@ -30,7 +27,11 @@ export default function ContentPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [activePage]);
+
+    useEffect(() => {
+        fetchSections();
+    }, [fetchSections]);
 
     const handleSave = async (section: PageSection) => {
         try {
@@ -49,6 +50,29 @@ export default function ContentPage() {
             fetchSections();
         } catch (error: any) {
             alert(error.message || 'خطأ في الحفظ');
+        }
+    };
+
+    const handleSeed = async () => {
+        if (!confirm(`هل تريد إضافة المحتوى الافتراضي لصفحة ${pages.find(p => p.key === activePage)?.label}؟`)) return;
+        
+        setLoading(true);
+        try {
+            const res = await fetch('/api/admin/seed-content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ page: activePage })
+            });
+            
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+            
+            alert('تم إضافة المحتوى بنجاح');
+            fetchSections();
+        } catch (error: any) {
+            alert(error.message || 'فشل إضافة المحتوى');
+        } finally {
+            setLoading(false);
         }
     };
 
