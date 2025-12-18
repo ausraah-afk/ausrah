@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import "@/src/styles/globals.scss";
 import BootstrapClient from "@/src/components/BootstrapClient";
+import BackToTop from "@/src/components/BackToTop";
 import { AuthProvider } from "@/src/contexts/AuthContext";
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <AuthProvider>
           {children}
+          <BackToTop />
           <BootstrapClient />
         </AuthProvider>
       </body>
