@@ -7,6 +7,11 @@ import { AuthProvider } from "@/src/contexts/AuthContext";
 export const metadata: Metadata = {
   title: "أُسرة - استشارتك الأسرية في مكان واحد",
   description: "منصة أُسرة لخدمات الاستشارات الأسرية والتربوية",
+  icons: {
+    icon: '/images/Logo.png',
+    shortcut: '/images/Logo.png',
+    apple: '/images/Logo.png',
+  },
 };
 
 export default function RootLayout({
