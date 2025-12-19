@@ -3,6 +3,9 @@ import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import "@/src/styles/globals.scss";
 import BootstrapClient from "@/src/components/BootstrapClient";
 import BackToTop from "@/src/components/BackToTop";
+import NextTopLoader from 'nextjs-toploader';
+import GlobalLoader from "@/src/components/GlobalLoader";
+import { Suspense } from "react";
 import { AuthProvider } from "@/src/contexts/AuthContext";
 
 export const metadata: Metadata = {
@@ -44,6 +47,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ></iframe>
         </noscript>
         <AuthProvider>
+          <NextTopLoader
+            color="#FFA600"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="ease"
+            speed={200}
+            zIndex={1600}
+            showAtBottom={false}
+          />
+          <Suspense fallback={null}>
+            <GlobalLoader />
+          </Suspense>
           {children}
           <BackToTop />
           <BootstrapClient />
