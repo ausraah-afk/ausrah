@@ -46,9 +46,9 @@ export default function Footer() {
                                 <li><Link href="/podcasts" className="text-decoration-none">البودكاست</Link></li>
                             </ul>
                             <ul className="unlisted list-unstyled">
-                                <li><Link href="#" className="text-decoration-none">الدعم</Link></li>
-                                <li><Link href="#" className="text-decoration-none">سياسة الاسترجاع</Link></li>
-                                <li><Link href="#" className="text-decoration-none">الشروط والأحكام</Link></li>
+                                <li><Link href="/support" className="text-decoration-none">الدعم</Link></li>
+                                <li><Link href="/refund-policy" className="text-decoration-none">سياسة الاسترجاع</Link></li>
+                                <li><Link href="/terms" className="text-decoration-none">الشروط والأحكام</Link></li>
                                 <li>
                                     <a href="https://wa.me/201503675298" className="text-decoration-none" target="_blank" rel="noopener noreferrer">
                                         تواصل عبر واتساب

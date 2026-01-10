@@ -6,6 +6,286 @@
     /* Force Bootstrap to use this font */
 }
 
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Reveal Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animations for lists */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.stagger-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Button Hover Animations */
+.btn-hero-one,
+.btn-hero-two {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+    
+    &:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 134, 149, 0.3);
+        
+        &::before {
+            width: 300px;
+            height: 300px;
+        }
+    }
+    
+    &:active {
+        transform: translateY(0) scale(0.98);
+    }
+}
+
+/* Card Hover Effects */
+.card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Icon Animation */
+.icon-wrapper {
+    transition: all 0.4s ease;
+    
+    &:hover {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Stats Counter Animation */
+.stat-number {
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover .stat-number {
+    transform: scale(1.1);
+    text-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Step Card Animation */
+.step-number {
+    transition: all 0.4s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.step-card:hover .step-number {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(0, 134, 149, 0.4);
+}
+
+/* Image Hover Effects */
+.img-hover-zoom {
+    overflow: hidden;
+    
+    img {
+        transition: transform 0.5s ease;
+    }
+    
+    &:hover img {
+        transform: scale(1.1);
+    }
+}
+
+/* Link Underline Animation */
+.link-animated {
+    position: relative;
+    text-decoration: none;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--main-color);
+        transition: width 0.3s ease;
+    }
+    
+    &:hover::after {
+        width: 100%;
+    }
+}
+
+/* Testimonial Card Animation */
+.testimonial-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    &:hover {
+        transform: translateY(-10px) scale(1.02);
+    }
+    
+    .stars i {
+        transition: all 0.2s ease;
+    }
+    
+    &:hover .stars i {
+        animation: pulse 0.5s ease infinite;
+        animation-delay: calc(var(--i) * 0.1s);
+    }
+}
+
+/* Section Title Animation */
+.main-head h1 {
+    position: relative;
+    display: inline-block;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: var(--main-color);
+        transition: width 0.5s ease;
+    }
+}
+
+.main-head:hover h1::after {
+    width: 100%;
+}
+
+/* Accordion Animation Enhancement */
+.accordion-button {
+    transition: all 0.3s ease !important;
+    
+    &:not(.collapsed) {
+        background-color: var(--main-color) !important;
+        color: white !important;
+    }
+    
+    &:hover {
+        background-color: rgba(0, 134, 149, 0.1);
+    }
+}
+
+.accordion-body {
+    animation: fadeInUp 0.3s ease;
+}
+
+/* Parallax Effect for Hero */
+.hero .img img {
+    transition: transform 0.3s ease;
+}
+
+/* Loading Skeleton Animation */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
 /* Ensure icons are not overridden if they have inline styles or specific classes */
 .fas,
 .far,

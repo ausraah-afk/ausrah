@@ -1,0 +1,608 @@
+/* ========================================
+   LUXURY REVEAL ANIMATIONS v2
+   Smooth, Premium Entry Effects for All Elements
+   ======================================== */
+
+/* ========================================
+   SMOOTH SCROLLING
+   ======================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   BASE ANIMATION PROPERTIES
+   ======================================== */
+.aos-init {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aos-animate {
+    opacity: 1;
+    transform: none;
+}
+
+/* ========================================
+   PAGE & MAIN TRANSITIONS
+   ======================================== */
+main {
+    animation: pageEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   HERO SECTION ANIMATIONS
+   ======================================== */
+.hero {
+    overflow: hidden;
+}
+
+.hero .content {
+    animation: heroContentReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero .content h1 {
+    animation: textReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.hero .content p {
+    animation: textReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.hero .content .buttons {
+    animation: buttonsReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+.hero .img {
+    animation: heroImageReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes heroContentReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes heroImageReveal {
+    from {
+        opacity: 0;
+        transform: translateX(80px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes buttonsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   SECTION ENTRY ANIMATIONS
+   Each section animates on scroll
+   ======================================== */
+section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+section.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skip animation for hero */
+section.hero {
+    opacity: 1;
+    transform: none;
+}
+
+/* ========================================
+   MAIN HEAD (TITLES) ANIMATIONS
+   ======================================== */
+.main-head {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-head.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-head h1 {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-head h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--main-color);
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.main-head.in-view h1::after {
+    transform: translateX(0);
+}
+
+/* ========================================
+   CARD ANIMATIONS
+   ======================================== */
+.card,
+.why-card,
+.tip-card,
+.testimonial-card,
+.step-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card.in-view,
+.why-card.in-view,
+.tip-card.in-view,
+.testimonial-card.in-view,
+.step-card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays for cards in grid */
+.row > div:nth-child(1) .card,
+.row > div:nth-child(1) .why-card,
+.row > div:nth-child(1) .tip-card,
+.row > div:nth-child(1) .testimonial-card {
+    transition-delay: 0.1s;
+}
+
+.row > div:nth-child(2) .card,
+.row > div:nth-child(2) .why-card,
+.row > div:nth-child(2) .tip-card,
+.row > div:nth-child(2) .testimonial-card {
+    transition-delay: 0.2s;
+}
+
+.row > div:nth-child(3) .card,
+.row > div:nth-child(3) .why-card,
+.row > div:nth-child(3) .tip-card,
+.row > div:nth-child(3) .testimonial-card {
+    transition-delay: 0.3s;
+}
+
+.row > div:nth-child(4) .card,
+.row > div:nth-child(4) .why-card {
+    transition-delay: 0.4s;
+}
+
+.row > div:nth-child(5) .card,
+.row > div:nth-child(5) .why-card {
+    transition-delay: 0.5s;
+}
+
+.row > div:nth-child(6) .card,
+.row > div:nth-child(6) .why-card {
+    transition-delay: 0.6s;
+}
+
+/* ========================================
+   TEXT & PARAGRAPH ANIMATIONS
+   ======================================== */
+.text-animate,
+.info .text p,
+.who-are .text p,
+.coach-content p,
+.about-intro p {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-animate.in-view,
+.info .text.in-view p,
+.who-are .text.in-view p,
+.coach-content.in-view p,
+.about-intro.in-view p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   STAT ITEMS ANIMATION
+   ======================================== */
+.stats-section .stat-item {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stats-section.in-view .stat-item {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.stats-section .col-lg-3:nth-child(1) .stat-item { transition-delay: 0.1s; }
+.stats-section .col-lg-3:nth-child(2) .stat-item { transition-delay: 0.2s; }
+.stats-section .col-lg-3:nth-child(3) .stat-item { transition-delay: 0.3s; }
+.stats-section .col-lg-3:nth-child(4) .stat-item { transition-delay: 0.4s; }
+
+/* ========================================
+   STEP NUMBERS ANIMATION
+   ======================================== */
+.step-number {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-card.in-view .step-number {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* Floating effect for step numbers */
+@keyframes stepFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.step-card.in-view .step-number {
+    animation: stepFloat 3s ease-in-out infinite 0.8s;
+}
+
+/* ========================================
+   ACCORDION ANIMATIONS
+   ======================================== */
+.accordion-item {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion.in-view .accordion-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.accordion.in-view .accordion-item:nth-child(1) { transition-delay: 0.1s; }
+.accordion.in-view .accordion-item:nth-child(2) { transition-delay: 0.15s; }
+.accordion.in-view .accordion-item:nth-child(3) { transition-delay: 0.2s; }
+.accordion.in-view .accordion-item:nth-child(4) { transition-delay: 0.25s; }
+.accordion.in-view .accordion-item:nth-child(5) { transition-delay: 0.3s; }
+.accordion.in-view .accordion-item:nth-child(6) { transition-delay: 0.35s; }
+.accordion.in-view .accordion-item:nth-child(7) { transition-delay: 0.4s; }
+
+/* ========================================
+   PARTNERS LOGO ANIMATIONS
+   ======================================== */
+.img-content .img {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.img-content.in-view .img {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.img-content.in-view .img:nth-child(1) { transition-delay: 0.1s; }
+.img-content.in-view .img:nth-child(2) { transition-delay: 0.15s; }
+.img-content.in-view .img:nth-child(3) { transition-delay: 0.2s; }
+.img-content.in-view .img:nth-child(4) { transition-delay: 0.25s; }
+.img-content.in-view .img:nth-child(5) { transition-delay: 0.3s; }
+
+/* ========================================
+   CTA SECTION SPECIAL EFFECT
+   ======================================== */
+.cta-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmerWave 4s ease-in-out infinite;
+}
+
+@keyframes shimmerWave {
+    0%, 100% {
+        left: -100%;
+    }
+    50% {
+        left: 100%;
+    }
+}
+
+.cta-section h2,
+.cta-section p {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-section.in-view h2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+.cta-section.in-view p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+.cta-section .d-flex {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-section.in-view .d-flex {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+/* ========================================
+   COACH SECTION IMAGE ANIMATION
+   ======================================== */
+.coach-image {
+    opacity: 0;
+    transform: translateX(-50px) scale(0.9);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coach-section.in-view .coach-image {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.coach-content {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.coach-section.in-view .coach-content {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.coach-content .badge {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coach-section.in-view .coach-content .badge:nth-child(1) { 
+    opacity: 1; transform: translateY(0); transition-delay: 0.4s; 
+}
+.coach-section.in-view .coach-content .badge:nth-child(2) { 
+    opacity: 1; transform: translateY(0); transition-delay: 0.5s; 
+}
+.coach-section.in-view .coach-content .badge:nth-child(3) { 
+    opacity: 1; transform: translateY(0); transition-delay: 0.6s; 
+}
+
+/* ========================================
+   INFO SECTION (ABOUT PAGE)
+   ======================================== */
+.info .content {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info .content.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.info .content .img {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info .content.in-view .img {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.info .content-two .img {
+    transform: translateX(40px);
+}
+
+/* ========================================
+   FOOTER REVEAL
+   ======================================== */
+footer {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+footer.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   PODCAST CARDS
+   ======================================== */
+.latest-podcasts .col-lg-4,
+.podcasts .col-lg-4 {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.latest-podcasts.in-view .col-lg-4,
+.podcasts.in-view .col-lg-4 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.latest-podcasts.in-view .col-lg-4:nth-child(1) { transition-delay: 0.1s; }
+.latest-podcasts.in-view .col-lg-4:nth-child(2) { transition-delay: 0.2s; }
+.latest-podcasts.in-view .col-lg-4:nth-child(3) { transition-delay: 0.3s; }
+
+/* ========================================
+   LUXURY HOVER EFFECTS
+   ======================================== */
+.btn-hero-one,
+.btn-hero-two {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hero-one::before,
+.btn-hero-two::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-hero-one:hover,
+.btn-hero-two:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 134, 149, 0.3);
+}
+
+.btn-hero-one:hover::before,
+.btn-hero-two:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-hero-one:active,
+.btn-hero-two:active {
+    transform: translateY(-2px);
+}
+
+/* Card Hover Lift */
+.why-card:hover,
+.tip-card:hover,
+.testimonial-card:hover,
+.card:hover {
+    transform: translateY(-15px) !important;
+    box-shadow: 0 25px 50px rgba(0, 134, 149, 0.15), 0 10px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Icon wrapper rotate on hover */
+.icon-wrapper {
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-card:hover .icon-wrapper,
+.tip-card:hover .icon-wrapper {
+    transform: rotateY(180deg) scale(1.1);
+}
+
+/* ========================================
+   IMAGE HOVER ZOOM
+   ======================================== */
+.coach-image,
+.content-header .img {
+    overflow: hidden;
+}
+
+.coach-image img,
+.content-header .img img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coach-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   REDUCED MOTION
+   Respect User Preferences
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    section,
+    .card,
+    .why-card,
+    .tip-card,
+    .testimonial-card,
+    .main-head,
+    .stat-item,
+    footer {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

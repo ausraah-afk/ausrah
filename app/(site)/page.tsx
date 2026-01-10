@@ -3,7 +3,64 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "react-bootstrap";
+import { useState, useEffect, useRef } from "react";
 import 'bootstrap/dist/css/bootstrap.min.css';
+
+// CountUp Hook for animated numbers
+function useCountUp(end: number, duration: number = 2000, startOnView: boolean = true) {
+    const [count, setCount] = useState(0);
+    const [hasStarted, setHasStarted] = useState(!startOnView);
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!startOnView) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting && !hasStarted) {
+                    setHasStarted(true);
+                }
+            },
+            { threshold: 0.5 }
+        );
+
+        if (ref.current) {
+            observer.observe(ref.current);
+        }
+
+        return () => observer.disconnect();
+    }, [startOnView, hasStarted]);
+
+    useEffect(() => {
+        if (!hasStarted) return;
+
+        let startTime: number | null = null;
+        const step = (timestamp: number) => {
+            if (!startTime) startTime = timestamp;
+            const progress = Math.min((timestamp - startTime) / duration, 1);
+            setCount(Math.floor(progress * end));
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        };
+        requestAnimationFrame(step);
+    }, [hasStarted, end, duration]);
+
+    return { count, ref };
+}
+
+// Stat Item Component
+function StatItem({ value, label, prefix = "+" }: { value: number; label: string; prefix?: string }) {
+    const { count, ref } = useCountUp(value, 2000);
+    return (
+        <div className="stat-item" ref={ref}>
+            <div className="stat-number" style={{ fontSize: '3.5rem', fontWeight: 'bold' }}>
+                {prefix}{count}
+            </div>
+            <div className="stat-label fs-5">{label}</div>
+        </div>
+    );
+}
 
 // Latest Podcast Episodes
 const latestPodcasts = [
@@ -98,28 +155,16 @@ export default function Home() {
         <div className="container">
           <div className="row text-center text-white">
             <div className="col-lg-3 col-md-6 mb-4 mb-lg-0">
-              <div className="stat-item">
-                <div className="stat-number" style={{ fontSize: '3.5rem', fontWeight: 'bold' }}>+500</div>
-                <div className="stat-label fs-5">جلسة ناجحة</div>
-              </div>
+              <StatItem value={500} label="جلسة ناجحة" />
             </div>
             <div className="col-lg-3 col-md-6 mb-4 mb-lg-0">
-              <div className="stat-item">
-                <div className="stat-number" style={{ fontSize: '3.5rem', fontWeight: 'bold' }}>+50</div>
-                <div className="stat-label fs-5">خبير معتمد</div>
-              </div>
+              <StatItem value={50} label="خبير معتمد" />
             </div>
             <div className="col-lg-3 col-md-6 mb-4 mb-lg-0">
-              <div className="stat-item">
-                <div className="stat-number" style={{ fontSize: '3.5rem', fontWeight: 'bold' }}>+1000</div>
-                <div className="stat-label fs-5">عميل سعيد</div>
-              </div>
+              <StatItem value={1000} label="عميل سعيد" />
             </div>
             <div className="col-lg-3 col-md-6">
-              <div className="stat-item">
-                <div className="stat-number" style={{ fontSize: '3.5rem', fontWeight: 'bold' }}>+5</div>
-                <div className="stat-label fs-5">سنوات خبرة</div>
-              </div>
+              <StatItem value={5} label="سنوات خبرة" />
             </div>
           </div>
         </div>

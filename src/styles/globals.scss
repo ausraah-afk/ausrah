@@ -4,6 +4,7 @@
 // Import Bootstrap compiled CSS instead of SCSS to avoid compilation issues
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import './scss/master.scss';
+@import './scss/_reveal-animations.scss';
 @import './scss/Experts.scss';
 @import './scss/library.scss';
 @import './scss/about.scss';
