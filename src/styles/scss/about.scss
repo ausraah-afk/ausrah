@@ -110,15 +110,10 @@
 }
 
 // Apply reveal animation to info blocks
+// Reveal animation applied globally via _reveal-animations.scss
 .info {
     .content {
-        .img {
-            animation: fadeInUp 0.7s ease both;
-        }
-
-        .text {
-            animation: fadeInUp 0.85s ease both;
-        }
+        // Animations handled globally
     }
 }
 

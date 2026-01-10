@@ -54,6 +54,7 @@ export default function AdminLayout({
         .admin-wrapper {
           display: flex;
           min-height: 100vh;
+          direction: rtl; /* Force RTL */
         }
 
         .admin-sidebar {
@@ -64,10 +65,11 @@ export default function AdminLayout({
           flex-direction: column;
           position: fixed;
           top: 0;
-          left: 0;
+          right: 0; /* Changed from left to right for RTL */
           height: 100vh;
           overflow-y: auto;
-          z-index: 1000;
+          z-index: 1050; /* Increased z-index */
+          transition: transform 0.3s ease-in-out;
         }
 
         .sidebar-header {
@@ -85,7 +87,8 @@ export default function AdminLayout({
           padding: 0.75rem 1rem;
           border-radius: 8px;
           margin-bottom: 0.25rem;
-          display: block;
+          display: flex;
+          align-items: center;
           text-decoration: none;
           transition: all 0.3s;
         }
@@ -114,11 +117,13 @@ export default function AdminLayout({
         }
 
         .admin-main {
-          margin-left: 260px;
+          margin-right: 260px; /* Changed from margin-left */
+          margin-left: 0;
           width: calc(100% - 260px);
           display: flex;
           flex-direction: column;
           min-height: 100vh;
+          transition: all 0.3s ease-in-out;
         }
 
         .admin-header {
@@ -131,6 +136,20 @@ export default function AdminLayout({
         .admin-content {
           flex: 1;
           padding: 2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 991.98px) {
+            .admin-sidebar {
+                transform: translateX(100%); /* Hide sidebar by default on mobile (RTL) */
+            }
+            .admin-sidebar.show {
+                transform: translateX(0);
+            }
+            .admin-main {
+                margin-right: 0;
+                width: 100%;
+            }
         }
       `}</style>
 

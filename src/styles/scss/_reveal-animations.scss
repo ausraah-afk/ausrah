@@ -187,7 +187,10 @@ section.hero {
 .why-card.in-view,
 .tip-card.in-view,
 .testimonial-card.in-view,
-.step-card.in-view {
+.step-card.in-view,
+/* Force visibility for Admin pages which don't use ScrollReveal */
+.admin-wrapper .card,
+.admin-login-page .card {
     opacity: 1;
     transform: translateY(0);
 }
@@ -243,9 +246,9 @@ section.hero {
 }
 
 .text-animate.in-view,
-.info .text.in-view p,
-.who-are .text.in-view p,
-.coach-content.in-view p,
+.info .content.in-view .text p,
+.who-are.in-view .text p,
+.coach-section.in-view .coach-content p,
 .about-intro.in-view p {
     opacity: 1;
     transform: translateY(0);

@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
     };
 
     return (
-        <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #008695 0%, #0d5dbf 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="admin-login-page" style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #008695 0%, #0d5dbf 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-md-5 col-lg-4">
