@@ -226,6 +226,35 @@ button,
             outline-offset: 2px;
         }
     }
+
+    .social-icons {
+        .social-icon {
+            color: white;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--main-transition);
+            text-decoration: none;
+
+            .icon-svg {
+                width: 20px;
+                height: 20px;
+                fill: white;
+                transition: var(--main-transition);
+            }
+
+            &:hover {
+                background-color: white;
+                
+                .icon-svg {
+                    fill: var(--main-color);
+                }
+            }
+        }
+    }
 }
 
 /* End Navbar*/
@@ -652,6 +681,38 @@ button,
     .img img {
         width: 550px;
         height: auto;
+    }
+
+    .social-icons {
+        .social-icon-footer {
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid white;
+            transition: var(--main-transition);
+            text-decoration: none;
+
+            .icon-svg {
+                width: 20px;
+                height: 20px;
+                fill: white;
+                transition: var(--main-transition);
+            }
+
+            &:hover {
+                background-color: white;
+                transform: translateY(-3px) scale(1.1);
+                box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+                
+                .icon-svg {
+                    fill: var(--main-color);
+                }
+            }
+        }
     }
 }
 

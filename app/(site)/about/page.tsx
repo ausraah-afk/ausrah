@@ -11,7 +11,7 @@ export default function About() {
                     <div className="container d-flex justify-content-evenly align-items-center">
                         <div className="img h-100">
                             <Image
-                                src="/images/header Image.png"
+                                src="/images/header.png"
                                 alt="شعار اسرة"
                                 width={309}
                                 height={285}

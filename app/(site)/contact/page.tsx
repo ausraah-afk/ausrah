@@ -13,7 +13,7 @@ export default function ContactPage() {
                     </div>
                     <div className="img h-100">
                         <Image
-                            src="/images/header Image.png"
+                            src="/images/header.png"
                             alt="شعار أُسرة"
                             width={309}
                             height={285}

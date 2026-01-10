@@ -1,10 +1,10 @@
-
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { FacebookIcon, InstagramIcon, YoutubeIcon, SpotifyIcon, AnghamiIcon } from './SocialIcons';
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
@@ -18,8 +18,8 @@ export default function Header() {
                     <Image
                         src="/images/Logo.png"
                         alt="شعار أُسرة"
-                        width={241}
-                        height={103}
+                        width={320}
+                        height={100}
                         priority
                     />
                 </Link>
@@ -55,20 +55,46 @@ export default function Header() {
                             </Link>
                         </li>
                         <li className="nav-item">
+                            <Link className="nav-link" href="/podcasts">
+                                البودكاست
+                            </Link>
+                        </li>
+                        <li className="nav-item">
                             <Link className="nav-link" href="/contact">
                                 اتصل بنا
                             </Link>
                         </li>
                     </ul>
 
-                    <a
-                        className="btn join-us"
-                        href="https://wa.me/201503675298"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        واتساب
-                    </a>
+                    <div className="d-flex align-items-center gap-3">
+                        {/* Social Media Icons */}
+                        <div className="social-icons d-flex align-items-center gap-2">
+                            <a href="https://www.facebook.com/1Ausrah" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="فيسبوك">
+                                <FacebookIcon className="icon-svg" />
+                            </a>
+                            <a href="https://instagram.com/aus.rah" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="انستجرام">
+                                <InstagramIcon className="icon-svg" />
+                            </a>
+                            <a href="https://www.youtube.com/@Ausrah" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="يوتيوب">
+                                <YoutubeIcon className="icon-svg" />
+                            </a>
+                            <a href="https://open.spotify.com/show/6ONGTHpoqiU1eEaVR0ryC5?si=79c3d83b88da4633" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="سبوتيفاي">
+                                <SpotifyIcon className="icon-svg" />
+                            </a>
+                            <a href="https://open.anghami.com/1eFBPx5UNZb" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="أنغامي">
+                                <AnghamiIcon className="icon-svg" />
+                            </a>
+                        </div>
+
+                        <a
+                            className="btn join-us"
+                            href="https://wa.me/201503675298"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            واتساب
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>

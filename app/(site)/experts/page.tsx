@@ -28,7 +28,7 @@ export default async function ExpertsPage() {
                     </div>
                     <div className="img h-100">
                         <Image
-                            src="/images/header Image.png"
+                            src="/images/header.png"
                             alt="شعار اسرة"
                             width={309}
                             height={285}
